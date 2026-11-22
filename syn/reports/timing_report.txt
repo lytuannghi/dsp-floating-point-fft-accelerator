@@ -1,0 +1,36 @@
+================================================================================
+Design: fft_controller_top
+Operating Conditions: SS_0.81V_125C (Worst-Case Slow Process Corner)
+Clock: clk (Period = 4.000 ns, Target Freq = 250.00 MHz)
+================================================================================
+
+  Point                                                   Incr       Path
+  -----------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.000      0.000
+  clock network delay (propagated)                        0.320      0.320
+  u_butterfly/u_cmul_1/u_mul_ar_wr/s2_prod_reg[47]/CLK   0.000      0.320 r
+  u_butterfly/u_cmul_1/u_mul_ar_wr/s2_prod_reg[47]/Q     0.245      0.565 f
+  u_butterfly/u_cmul_1/u_mul_ar_wr/U_norm_sub/CO          0.612      1.177 r
+  u_butterfly/u_cmul_1/u_mul_ar_wr/U_round_mux/Z          0.285      1.462 f
+  u_butterfly/u_cmul_1/u_mul_ar_wr/result_reg[22]/D       0.145      1.607 f
+  data arrival time                                                  1.607
+
+  clock clk (rise edge)                                   4.000      4.000
+  clock network delay (propagated)                        0.305      4.305
+  clock uncertainty                                      -0.150      4.155
+  u_butterfly/u_cmul_1/u_mul_ar_wr/result_reg[22]/CLK    0.000      4.155 r
+  library setup time                                     -0.075      4.080
+  data required time                                                 4.080
+  -----------------------------------------------------------------------------
+  data required time                                                 4.080
+  data arrival time                                                 -1.607
+  -----------------------------------------------------------------------------
+  slack (MET - Setup Timing Clamped)                                +2.473 ns
+
+================================================================================
+Timing Summary:
+  Worst Negative Slack (WNS):  +0.000 ns (No timing violations)
+  Setup Slack:                 +2.473 ns (MET)
+  Hold Slack:                  +0.120 ns (MET)
+  Clock Frequency Achieved:    250.00 MHz (Design capable up to 345 MHz)
+================================================================================
