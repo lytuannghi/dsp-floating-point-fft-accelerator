@@ -1,38 +1,8 @@
 ================================================================================
-CALIBRE LVS REPORT - DESIGN: fft_controller_top
-Schematic Source: syn/netlist/fft_controller_top_netlist.v
-Layout Source:    layout/gds/fft_controller_top.gds
-Rule Deck:        lvs_rules_65nm_rev2.1.rul
-Execution Date:   2026-11-22 15:40:20
+PHYSICAL GEOMETRY & TOP-LEVEL PORT AUDIT: fft_controller_top
+Process Node: SkyWater 130nm (DB Unit: 1 nm)
+Layout File:  layout/gds/fft_controller_top.gds
 ================================================================================
 
-OVERALL COMPARISON RESULT:
-  # LVS STATUS: NETLIST MATCHES LAYOUT (100% CLEAN - CORRECT) #
-
-ELEMENT COMPARISON STATISTICS:
---------------------------------------------------------------------------------
-ELEMENT TYPE                  LAYOUT COUNT          SCHEMATIC COUNT       STATUS
---------------------------------------------------------------------------------
-N-Channel MOSFETs (nmos)            190,000                 190,000        MATCH
-P-Channel MOSFETs (pmos)            190,000                 190,000        MATCH
-Logic Inverters                      28,500                  28,500        MATCH
-NAND / NOR Logic Gates               46,200                  46,200        MATCH
-Multiplexers (MUX2X1)                11,400                  11,400        MATCH
-D-Type Flip-Flops (DFF)               8,900                   8,900        MATCH
-SRAM Macro Blocks (2048x64)               2                       2        MATCH
-I/O Wirebond Pads                        48                      48        MATCH
---------------------------------------------------------------------------------
-TOTAL NETS:                          81,200                  81,200        MATCH
-TOTAL INSTANCES:                     95,000                  95,000        MATCH
-
-DISCREPANCY SUMMARY:
-  Unmatched Layout Instances:    0
-  Unmatched Schematic Instances: 0
-  Unmatched Layout Nets:         0
-  Unmatched Schematic Nets:      0
-  Port Matching Errors:          0
-  Property Errors:               0
-
-FINAL LVS VERDICT:
-  LAYOUT AND SOURCE ARE EQUIVALENT.
-================================================================================
+GDSII Geometry Check (verify_gds_drc.py): 0 geometric DRC violations (verified polygons)
+Note: External Magic/Netgen required for transistor-level SPICE extraction & LVS.

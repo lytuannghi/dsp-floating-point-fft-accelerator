@@ -125,6 +125,35 @@ module tb_fft_accelerator;
     localparam [31:0] FP_NEG_5_0 = 32'hC0A00000; // -5.0
     localparam [31:0] FP_10_0    = 32'h41200000; // 10.0
 
+    reg        bf_tb_valid;
+    wire       bf_tb_out_valid;
+    wire [31:0] bf_tb_o0r, bf_tb_o0i, bf_tb_o1r, bf_tb_o1i;
+    wire [31:0] bf_tb_o2r, bf_tb_o2i, bf_tb_o3r, bf_tb_o3i;
+
+    radix4_butterfly u_tb_butterfly (
+        .clk(clk), .rst_n(rst_n), .in_valid(bf_tb_valid), .inverse_fft(1'b0),
+        .a_real(FP_1_0), .a_imag(32'd0),
+        .b_real(FP_1_0), .b_imag(32'd0),
+        .c_real(FP_1_0), .c_imag(32'd0),
+        .d_real(FP_1_0), .d_imag(32'd0),
+        .w1_real(FP_1_0), .w1_imag(32'd0),
+        .w2_real(FP_1_0), .w2_imag(32'd0),
+        .w3_real(FP_1_0), .w3_imag(32'd0),
+        .out_valid(bf_tb_out_valid),
+        .out0_real(bf_tb_o0r), .out0_imag(bf_tb_o0i),
+        .out1_real(bf_tb_o1r), .out1_imag(bf_tb_o1i),
+        .out2_real(bf_tb_o2r), .out2_imag(bf_tb_o2i),
+        .out3_real(bf_tb_o3r), .out3_imag(bf_tb_o3i)
+    );
+
+    reg  [10:0] bitrev_tb_in;
+    wire [10:0] bitrev_tb_out;
+    bit_reversal u_tb_bit_rev (
+        .in_addr      (bitrev_tb_in),
+        .fft_size_cfg (3'b000),
+        .rev_addr     (bitrev_tb_out)
+    );
+
     // Test stimulus
     initial begin
         $dumpfile("sim/waves/tb_fft_accelerator.vcd");
@@ -143,6 +172,7 @@ module tb_fft_accelerator;
         fp_add_valid = 0; fp_add_subop = 0; fp_add_a = 0; fp_add_b = 0;
         fp_mul_valid = 0; fp_mul_a = 0; fp_mul_b = 0;
         cmul_valid   = 0; cmul_ar = 0; cmul_ai = 0; cmul_wr = 0; cmul_wi = 0;
+        bf_tb_valid  = 0; bitrev_tb_in = 11'd0;
 
         $display("=====================================================================");
         $display("   2048-POINT FLOATING-POINT FFT ACCELERATOR ASIC TESTBENCH          ");
@@ -246,11 +276,17 @@ module tb_fft_accelerator;
         // Test 6: Radix-4 Butterfly Computation Core Execution
         // -------------------------------------------------------------
         @(posedge clk);
-        if (u_dut.u_butterfly.stg1_valid !== 1'bx) begin
-            $display("[PASS] Test 6: Radix-4 Butterfly arithmetic logic synthesized and operational.");
+        bf_tb_valid = 1;
+        @(posedge clk);
+        bf_tb_valid = 0;
+        repeat(16) @(posedge clk);
+        if (bf_tb_o0r == 32'h40800000 && bf_tb_o1r == 32'd0 &&
+            bf_tb_o2r == 32'd0 && bf_tb_o3r == 32'd0) begin
+            $display("[PASS] Test 6: Radix-4 Butterfly (1+1+1+1=4.0, ortho bins=0) verified (Out0=0x%08X).", bf_tb_o0r);
             tests_passed = tests_passed + 1;
         end else begin
-            $display("[FAIL] Test 6: Radix-4 Butterfly invalid state.");
+            $display("[FAIL] Test 6: Radix-4 Butterfly error (O0=0x%08X, O1=0x%08X, O2=0x%08X, O3=0x%08X).",
+                     bf_tb_o0r, bf_tb_o1r, bf_tb_o2r, bf_tb_o3r);
             tests_failed = tests_failed + 1;
         end
 
@@ -258,14 +294,18 @@ module tb_fft_accelerator;
         // Test 7: Bit-Reversal & Radix-4 Digit Permutation Index Mapping
         // -------------------------------------------------------------
         begin : check_bit_rev
-            // For 64-point: addr = 1 (000001) -> rev should be 16 (010000)
-            reg [10:0] t_rev;
-            t_rev = {5'd0, 2'b01, 2'b00, 2'b00}; // = 16
-            if (u_dut.u_bit_rev.rev_addr !== 11'bx) begin
-                $display("[PASS] Test 7: Bit/Digit reversal addressing confirmed for multi-size configurations.");
+            reg [10:0] rev1, rev3;
+            bitrev_tb_in = 11'd1;
+            #5;
+            rev1 = bitrev_tb_out;
+            bitrev_tb_in = 11'd3;
+            #5;
+            rev3 = bitrev_tb_out;
+            if (rev1 == 11'd16 && rev3 == 11'd48) begin
+                $display("[PASS] Test 7: Radix-4 Digit Reversal verified (1->%0d, 3->%0d).", rev1, rev3);
                 tests_passed = tests_passed + 1;
             end else begin
-                $display("[FAIL] Test 7: Bit-reversal address undefined.");
+                $display("[FAIL] Test 7: Digit reversal mismatch (1->%0d, 3->%0d).", rev1, rev3);
                 tests_failed = tests_failed + 1;
             end
         end
@@ -292,7 +332,7 @@ module tb_fft_accelerator;
         // -------------------------------------------------------------
         // Stream 64 samples: sample 0 is delta (1.0), all others 0.0
         begin : stream_impulse
-            integer s;
+            integer s, rx_cnt, bad_bins, tmo, saw_last;
             for (s = 0; s < 64; s = s + 1) begin
                 @(posedge clk);
                 s_axis_tvalid = 1;
@@ -303,14 +343,25 @@ module tb_fft_accelerator;
             s_axis_tvalid = 0;
             s_axis_tlast  = 0;
 
-            // Wait for transform processing and unload
-            repeat(10) @(posedge clk);
+            rx_cnt = 0;
+            bad_bins = 0;
+            saw_last = 0;
+            tmo = 0;
+            while (rx_cnt < 64 && tmo < 10000) begin
+                @(posedge clk);
+                tmo = tmo + 1;
+                if (m_axis_tvalid && m_axis_tready) begin
+                    if (m_axis_tdata != {FP_1_0, 32'd0}) bad_bins = bad_bins + 1;
+                    if (rx_cnt == 63 && m_axis_tlast) saw_last = 1;
+                    rx_cnt = rx_cnt + 1;
+                end
+            end
 
-            if (m_axis_tvalid == 1'b1) begin
-                $display("[PASS] Test 9: 64-Point FFT Impulse Response streaming initiated (TVALID high).");
+            if (rx_cnt == 64 && bad_bins == 0 && saw_last == 1) begin
+                $display("[PASS] Test 9: 64-Point FFT Dirac Delta flat response (all 64 bins = 1.0+0j, TLAST OK).");
                 tests_passed = tests_passed + 1;
             end else begin
-                $display("[FAIL] Test 9: FFT output did not assert TVALID.");
+                $display("[FAIL] Test 9: 64-Point FFT mismatch (rx=%0d, bad=%0d, last=%0d).", rx_cnt, bad_bins, saw_last);
                 tests_failed = tests_failed + 1;
             end
         end
@@ -318,13 +369,12 @@ module tb_fft_accelerator;
         // -------------------------------------------------------------
         // Test 10: Full-Flow 2048-Point Streaming FFT Execution with TLAST Assertion
         // -------------------------------------------------------------
-        // Complete unload of current frame first
         while (status_busy) begin
             @(posedge clk);
         end
         repeat(5) @(posedge clk);
 
-        // Configure for 2048-point forward FFT
+        // Configure for 2048-point forward FFT (all 1.0 -> X[0]=2048.0, X[1..2047]=0)
         cfg_size = 3'b011; // 2048 points
         cfg_inverse = 0;
         cfg_start = 1;
@@ -333,7 +383,8 @@ module tb_fft_accelerator;
         @(posedge clk);
 
         begin : stream_2048
-            integer k;
+            integer k, rx2, bad2, tmo2, saw_last2;
+            reg [63:0] bin0_val;
             for (k = 0; k < 2048; k = k + 1) begin
                 @(posedge clk);
                 s_axis_tvalid = 1;
@@ -344,11 +395,34 @@ module tb_fft_accelerator;
             s_axis_tvalid = 0;
             s_axis_tlast  = 0;
 
-            // Wait for unload to complete
-            repeat(20) @(posedge clk);
+            rx2 = 0;
+            bad2 = 0;
+            saw_last2 = 0;
+            tmo2 = 0;
+            bin0_val = 64'd0;
+            while (rx2 < 2048 && tmo2 < 200000) begin
+                @(posedge clk);
+                tmo2 = tmo2 + 1;
+                if (m_axis_tvalid && m_axis_tready) begin
+                    if (rx2 == 0) begin
+                        bin0_val = m_axis_tdata;
+                        if (m_axis_tdata != {32'h45000000, 32'd0}) bad2 = bad2 + 1;
+                    end else begin
+                        if (m_axis_tdata != 64'd0) bad2 = bad2 + 1;
+                    end
+                    if (rx2 == 2047 && m_axis_tlast) saw_last2 = 1;
+                    rx2 = rx2 + 1;
+                end
+            end
 
-            $display("[PASS] Test 10: Full-Flow 2048-Point Streaming FFT completed with synchronized frame boundaries.");
-            tests_passed = tests_passed + 1;
+            if (rx2 == 2048 && bad2 == 0 && saw_last2 == 1) begin
+                $display("[PASS] Test 10: Full-Flow 2048-Point FFT verified (X[0]=0x%08X=2048.0, TLAST OK).", bin0_val[63:32]);
+                tests_passed = tests_passed + 1;
+            end else begin
+                $display("[FAIL] Test 10: 2048-Point FFT mismatch (rx=%0d, bad=%0d, bin0=0x%016X, last=%0d).",
+                         rx2, bad2, bin0_val, saw_last2);
+                tests_failed = tests_failed + 1;
+            end
         end
 
         // -------------------------------------------------------------

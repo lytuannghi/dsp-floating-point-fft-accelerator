@@ -1,0 +1,26 @@
+================================================================================
+RTL SYNTHESIS READINESS & CONSTRAINT REPORT: dsp-floating-point-fft-accelerator
+Method : Static Verilog/SV Structural Parser + SDC Constraint Audit
+Note   : Foundry Gate-Level Netlist & STA require PDK Liberty (.lib) + Synopsys/OpenROAD
+================================================================================
+RTL Source Files Inspected : 8
+Code Lines (Non-Comment)   : 990
+Sequential Blocks          : 13
+Combinational Blocks       : 2
+Declared reg/logic Signals : 88
+
+MODULE BREAKDOWN:
+  rtl\addressing\bit_reversal.v                 | modules=bit_reversal                 | loc=  24 | seq= 0 | comb= 1
+  rtl\butterfly\radix4_butterfly.v              | modules=radix4_butterfly             | loc= 164 | seq= 3 | comb= 0
+  rtl\fp_math\fp_adder.v                        | modules=fp_adder                     | loc= 156 | seq= 3 | comb= 0
+  rtl\fp_math\fp_complex_mult.v                 | modules=fp_complex_mult              | loc=  73 | seq= 0 | comb= 0
+  rtl\fp_math\fp_multiplier.v                   | modules=fp_multiplier                | loc=  87 | seq= 3 | comb= 0
+  rtl\memory\fft_sram_bank.v                    | modules=fft_sram_bank                | loc=  31 | seq= 2 | comb= 0
+  rtl\memory\twiddle_rom.v                      | modules=twiddle_rom                  | loc=  57 | seq= 1 | comb= 1
+  rtl\top\fft_controller_top.v                  | modules=fft_controller_top           | loc= 398 | seq= 1 | comb= 0
+
+SDC CLOCK CONSTRAINTS:
+  fft_timing.sdc: port=clk | period=4.00 ns | target=250.00 MHz
+
+ARITHMETIC DIVISION/MODULO CHECK: CLEAN (0 combinational / or % operators)
+================================================================================

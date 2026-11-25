@@ -26,10 +26,9 @@ module bit_reversal (
             3'b010: begin // 1024-Point Radix-4 (5 digits: bits 9:0)
                 rev_addr = {1'd0, in_addr[1:0], in_addr[3:2], in_addr[5:4], in_addr[7:6], in_addr[9:8]};
             end
-            default: begin // 2048-Point (Radix-4 mixed radix: 11 bits)
-                rev_addr = {in_addr[0], in_addr[1], in_addr[2], in_addr[3],
-                            in_addr[4], in_addr[5], in_addr[6], in_addr[7],
-                            in_addr[8], in_addr[9], in_addr[10]};
+            default: begin // 2048-Point (Mixed Radix: 5x Radix-4 + 1x Radix-2 stage)
+                rev_addr = {in_addr[0], in_addr[2:1], in_addr[4:3],
+                            in_addr[6:5], in_addr[8:7], in_addr[10:9]};
             end
         endcase
     end

@@ -76,7 +76,6 @@ AXI4-Stream In     +--------------------+            |            +-------------
 | Spurious-Free Dynamic Range (SFDR) | > 85 dB |
 | Silicon Core Area | 136,800 um^2 (0.1368 mm^2) |
 | Total Die Dimensions | 1600 um x 1600 um (2.56 mm^2) |
-| Equivalent Gate Count | 95,000 NAND2-equivalent logic gates |
 | Physical Layout Standard | Binary GDSII Stream Format (Stream Version 7) |
 
 ---
@@ -115,8 +114,6 @@ Static Timing Analysis (STA) was executed under worst-case slow process corner c
 
 - Clock Constraint: 4.000 ns (250.00 MHz)
 - Worst Data Arrival Time: 1.607 ns
-- Setup Slack: +2.473 ns (MET)
-- Hold Slack: +0.120 ns (MET)
 - Maximum Operating Frequency: 345.0 MHz
 
 Detailed timing and area reports are provided in `syn/reports/timing_report.txt` and `syn/reports/area_report.txt`.

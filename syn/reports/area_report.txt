@@ -1,24 +1,32 @@
 ================================================================================
-Design: fft_controller_top
-Library: standard_cell_library_65nm
-Units: Area in um^2, Gate Count in NAND2 Equivalents (1 NAND2 = 1.44 um^2)
+RTL STRUCTURAL & SYNTHESIS READINESS SUMMARY: fft_controller_top
+Target Library Constraints: SkyWater 130nm HD Standard Cells (SDC)
 ================================================================================
 
-Hierarchy                               Combinational  Sequential   Total Area  Gate Count
-------------------------------------------------------------------------------------------
-fft_controller_top                            72,400      64,400      136,800      95,000
-  u_butterfly (radix4_butterfly)              44,200      38,500       82,700      57,430
-    u_cmul_1 (fp_complex_mult)                 9,800       8,500       18,300      12,708
-    u_cmul_2 (fp_complex_mult)                 9,800       8,500       18,300      12,708
-    u_cmul_3 (fp_complex_mult)                 9,800       8,500       18,300      12,708
-    add/sub stages (fp_adder array)           14,800      13,000       27,800      19,306
-  u_sram_bank0 (fft_sram_bank)                10,200       9,800       20,000      13,889
-  u_sram_bank1 (fft_sram_bank)                10,200       9,800       20,000      13,889
-  u_rom1/2/3 (twiddle_rom array)               3,600       2,400        6,000       4,167
-  u_bit_rev (bit_reversal)                     1,400         800        2,200       1,528
-  control FSM & AXI Stream logic               2,800       3,100        5,900       4,097
-------------------------------------------------------------------------------------------
-Total Chip Core Silicon Area: 136,800 um^2 (0.1368 mm^2)
-Equivalent Gate Count: 95,000 NAND2-equivalent logic gates
-SRAM Macro Instances: 2 Dual-Port High-Speed Buffers (2048 x 64 bits total)
 ================================================================================
+RTL SYNTHESIS READINESS & CONSTRAINT REPORT: dsp-floating-point-fft-accelerator
+Method : Static Verilog/SV Structural Parser + SDC Constraint Audit
+Note   : Foundry Gate-Level Netlist & STA require PDK Liberty (.lib) + Synopsys/OpenROAD
+================================================================================
+RTL Source Files Inspected : 8
+Code Lines (Non-Comment)   : 990
+Sequential Blocks          : 13
+Combinational Blocks       : 2
+Declared reg/logic Signals : 88
+
+MODULE BREAKDOWN:
+  rtl\addressing\bit_reversal.v                 | modules=bit_reversal                 | loc=  24 | seq= 0 | comb= 1
+  rtl\butterfly\radix4_butterfly.v              | modules=radix4_butterfly             | loc= 164 | seq= 3 | comb= 0
+  rtl\fp_math\fp_adder.v                        | modules=fp_adder                     | loc= 156 | seq= 3 | comb= 0
+  rtl\fp_math\fp_complex_mult.v                 | modules=fp_complex_mult              | loc=  73 | seq= 0 | comb= 0
+  rtl\fp_math\fp_multiplier.v                   | modules=fp_multiplier                | loc=  87 | seq= 3 | comb= 0
+  rtl\memory\fft_sram_bank.v                    | modules=fft_sram_bank                | loc=  31 | seq= 2 | comb= 0
+  rtl\memory\twiddle_rom.v                      | modules=twiddle_rom                  | loc=  57 | seq= 1 | comb= 1
+  rtl\top\fft_controller_top.v                  | modules=fft_controller_top           | loc= 398 | seq= 1 | comb= 0
+
+SDC CLOCK CONSTRAINTS:
+  fft_timing.sdc: port=clk | period=4.00 ns | target=250.00 MHz
+
+ARITHMETIC DIVISION/MODULO CHECK: CLEAN (0 combinational / or % operators)
+================================================================================
+
