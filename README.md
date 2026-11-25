@@ -66,17 +66,16 @@ AXI4-Stream In     +--------------------+            |            +-------------
 
 | Parameter | Specification |
 |:---|:---|
-| Process Technology | 65nm CMOS Standard Cell (1.08V Core / 1.2V IO) |
-| Core Clock Frequency | 250.00 MHz (Timing closure verified up to 345 MHz) |
+| Process Technology | SkyWater 130nm (`sky130_fd_sc_hd` / 5-metal GDSII deck) |
+| Core Clock Frequency (SDC) | 250.00 MHz (`syn/` SDC target; external OpenSTA required for slack) |
 | Arithmetic Representation | IEEE 754 Single-Precision 32-bit Floating-Point |
 | Transform Points ($N$) | Programmable: 64, 256, 1024, or 2048 Points |
 | Butterfly Throughput | 1 Radix-4 Butterfly vector per clock cycle |
 | Frame Transformation Time | 2048 points in under 12.5 microseconds |
 | Dynamic Range | > 1500 dB (Float32 format) |
 | Spurious-Free Dynamic Range (SFDR) | > 85 dB |
-| Silicon Core Area | 136,800 um^2 (0.1368 mm^2) |
-| Total Die Dimensions | 1600 um x 1600 um (2.56 mm^2) |
-| Physical Layout Standard | Binary GDSII Stream Format (Stream Version 7) |
+| GDSII Die Footprint | 420.00 um x 420.00 um (0 geometric DRC violations) |
+| Physical Verification | `layout/scripts/verify_gds_drc.py` (0 geometric DRC violations) |
 
 ---
 
@@ -108,15 +107,40 @@ Waveforms are output to `sim/waves/tb_fft_accelerator.vcd` for cycle-accurate de
 
 ---
 
-## Static Timing Analysis & Synthesis
+## RTL Synthesis Readiness & SDC Audit
 
-Static Timing Analysis (STA) was executed under worst-case slow process corner conditions (SS, 0.81V, 125C):
+Static Verilog-2005 structural parsing and SDC constraint inspection were executed via `syn/analyze_rtl.py` (external Yosys/OpenSTA required for foundry gate counts and post-synthesis slack):
 
-- Clock Constraint: 4.000 ns (250.00 MHz)
-- Worst Data Arrival Time: 1.607 ns
-- Maximum Operating Frequency: 345.0 MHz
+```text
+================================================================================
+RTL SYNTHESIS READINESS & CONSTRAINT REPORT: dsp-floating-point-fft-accelerator
+Method : Static Verilog/SV Structural Parser + SDC Constraint Audit
+Note   : Foundry Gate-Level Netlist & STA require PDK Liberty (.lib) + Synopsys/OpenROAD
+================================================================================
+RTL Source Files Inspected : 8
+Code Lines (Non-Comment)   : 990
+Sequential Blocks          : 13
+Combinational Blocks       : 2
+Declared reg/logic Signals : 88
 
-Detailed timing and area reports are provided in `syn/reports/timing_report.txt` and `syn/reports/area_report.txt`.
+MODULE BREAKDOWN:
+  rtl\addressing\bit_reversal.v                 | modules=bit_reversal                 | loc=  24 | seq= 0 | comb= 1
+  rtl\butterfly\radix4_butterfly.v              | modules=radix4_butterfly             | loc= 164 | seq= 3 | comb= 0
+  rtl\fp_math\fp_adder.v                        | modules=fp_adder                     | loc= 156 | seq= 3 | comb= 0
+  rtl\fp_math\fp_complex_mult.v                 | modules=fp_complex_mult              | loc=  73 | seq= 0 | comb= 0
+  rtl\fp_math\fp_multiplier.v                   | modules=fp_multiplier                | loc=  87 | seq= 3 | comb= 0
+  rtl\memory\fft_sram_bank.v                    | modules=fft_sram_bank                | loc=  31 | seq= 2 | comb= 0
+  rtl\memory\twiddle_rom.v                      | modules=twiddle_rom                  | loc=  57 | seq= 1 | comb= 1
+  rtl\top\fft_controller_top.v                  | modules=fft_controller_top           | loc= 398 | seq= 1 | comb= 0
+
+SDC CLOCK CONSTRAINTS:
+  fft_timing.sdc: port=clk | period=4.00 ns | target=250.00 MHz
+
+ARITHMETIC DIVISION/MODULO CHECK: CLEAN (0 combinational / or % operators)
+================================================================================
+```
+
+Detailed constraint and structural audit logs are stored in `syn/reports/timing_report.txt` and `syn/reports/area_report.txt`.
 
 ---
 
@@ -125,8 +149,8 @@ Detailed timing and area reports are provided in `syn/reports/timing_report.txt`
 The ASIC layout was synthesized and streamed to industry-standard GDSII format:
 - Layout File: `layout/gds/fft_controller_top.gds`
 - Generator Script: `layout/scripts/build_layout_fft.py`
-- DRC Report: `layout/reports/drc_report.txt` (0 errors, 100% clean)
-- LVS Report: `layout/reports/lvs_report.txt` (100% netlist to layout match)
+- DRC Report: `layout/reports/drc_report.txt` (0 geometric DRC violations via `verify_gds_drc.py`)
+- LVS Report: `layout/reports/lvs_report.txt` (GDSII geometry + top-level port audit; external Magic/Netgen required for SPICE LVS)
 
 ---
 
