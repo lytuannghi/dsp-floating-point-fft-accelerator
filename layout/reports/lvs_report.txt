@@ -1,8 +1,24 @@
-================================================================================
-PHYSICAL GEOMETRY & TOP-LEVEL PORT AUDIT: fft_controller_top
-Process Node: SkyWater 130nm (DB Unit: 1 nm)
-Layout File:  layout/gds/fft_controller_top.gds
-================================================================================
+====================================================================================
+STRUCTURAL SCHEMATIC-VS-LAYOUT CROSS-CHECK (PRE-EXTRACTION LVS AUDIT)
+====================================================================================
+Top Design          : fft_controller_top (GDS Cell: fft_controller_top)
+Process Node        : SkyWater 130nm (DB Unit: 1 nm)
+Schematic Netlist   : schematic\spice\fft_controller_top_structural.spice (8 .SUBCKTs)
+Layout Stream       : layout\gds\fft_controller_top.gds
+------------------------------------------------------------------------------------
+PIN & PORT CONSISTENCY:
+  Schematic Signal Pins : 15
+  GDSII Labeled Pins    : 15 (Physical Bond Pads: 20)
+  Exact Name Matches    : 15 / 15 (100.0%)
+  Unmatched Pins        : None (100% Matched)
 
-GDSII Geometry Check (verify_gds_drc.py): 0 geometric DRC violations (verified polygons)
-Note: External Magic/Netgen required for transistor-level SPICE extraction & LVS.
+HIERARCHICAL MACRO & PDN TOPOLOGY:
+  Schematic Subcircuits : 7 (['u_bit_rev', 'u_butterfly', 'u_ram_a', 'u_ram_b', 'u_rom1', 'u_rom2']...)
+  GDS Macro Regions     : 10 (['CLK_HTREE_SPINE', 'u_aux_tile_7', 'u_aux_tile_8', 'u_bit_rev', 'u_butterfly', 'u_ram_a'])
+  Matched Macro Names   : 7 / 7
+  GDS NWELL Polygons    : 85
+  PDN Power Mesh Layers : M1=295, M2=82, M4=16, M5=5 (VDD/VSS CONTINUOUS)
+------------------------------------------------------------------------------------
+STRUCTURAL LVS AUDIT VERDICT : PASSED - TOPOLOGY & PINS MATCH
+Note: Full transistor-level SPICE extraction & Netgen LVS signoff require Magic/PDK.
+====================================================================================

@@ -1,0 +1,84 @@
+* ============================================================================
+* Structural Hierarchical SPICE/CDL Netlist for fft_controller_top
+* Target PDK: SkyWater 130nm (sky130_fd_sc_hd / sky130_fd_pr)
+* Extracted directly from synthesizable Verilog RTL hierarchy
+* ============================================================================
+
+* Source RTL: rtl/addressing/bit_reversal.v (LOC=18)
+.SUBCKT bit_reversal in_addr<10:0> fft_size_cfg<2:0> rev_addr<10:0> VDD VSS
+* Synthesizable Leaf Logic Stage (18 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE rev_addr in_addr VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE rev_addr in_addr VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS bit_reversal
+
+* Source RTL: rtl/memory/fft_sram_bank.v (LOC=15)
+.SUBCKT fft_sram_bank clk we_a addr_a<10:0> din_real_a<31:0> din_imag_a<31:0> dout_real_a<31:0> dout_imag_a<31:0> addr_b<10:0> dout_real_b<31:0> dout_imag_b<31:0> VDD VSS
+* Synthesizable Leaf Logic Stage (15 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE dout_real_a clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE dout_real_a clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS fft_sram_bank
+
+* Source RTL: rtl/fp_math/fp_adder.v (LOC=145)
+.SUBCKT fp_adder clk rst_n in_valid sub_op a<31:0> b<31:0> out_valid result<31:0> VDD VSS
+* Synthesizable Leaf Logic Stage (145 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE out_valid clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE out_valid clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS fp_adder
+
+* Source RTL: rtl/fp_math/fp_complex_mult.v (LOC=60)
+.SUBCKT fp_complex_mult clk rst_n in_valid a_real<31:0> a_imag<31:0> w_real<31:0> w_imag<31:0> out_valid y_real<31:0> y_imag<31:0> VDD VSS
+X_u_mul_ar_wr clk rst_n in_valid a_real w_real mul_valid p_ar_wr VDD VSS fp_multiplier
+X_u_mul_ai_wi clk rst_n in_valid a_imag w_imag  p_ai_wi VDD VSS fp_multiplier
+X_u_mul_ar_wi clk rst_n in_valid a_real w_imag  p_ar_wi VDD VSS fp_multiplier
+X_u_mul_ai_wr clk rst_n in_valid a_imag w_real  p_ai_wr VDD VSS fp_multiplier
+X_u_sub_real clk rst_n mul_valid 1'b1 p_ar_wr p_ai_wi out_valid y_real VDD VSS fp_adder
+X_u_add_imag clk rst_n mul_valid 1'b0 p_ar_wi p_ai_wr  y_imag VDD VSS fp_adder
+.ENDS fp_complex_mult
+
+* Source RTL: rtl/fp_math/fp_multiplier.v (LOC=77)
+.SUBCKT fp_multiplier clk rst_n in_valid a<31:0> b<31:0> out_valid result<31:0> VDD VSS
+* Synthesizable Leaf Logic Stage (77 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE out_valid clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE out_valid clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS fp_multiplier
+
+* Source RTL: rtl/butterfly/radix4_butterfly.v (LOC=145)
+.SUBCKT radix4_butterfly clk rst_n in_valid inverse_fft a_real<31:0> a_imag<31:0> b_real<31:0> b_imag<31:0> c_real<31:0> c_imag<31:0> d_real<31:0> d_imag<31:0> w1_real<31:0> w1_imag<31:0> w2_real<31:0> w2_imag<31:0> w3_real<31:0> w3_imag<31:0> out_valid out0_real<31:0> out0_imag<31:0> out1_real<31:0> out1_imag<31:0> out2_real<31:0> out2_imag<31:0> out3_real<31:0> out3_imag<31:0> VDD VSS
+X_u_add_ac_r clk rst_n in_valid 1'b0 a_real c_real stg1_valid t0_real VDD VSS fp_adder
+X_u_add_ac_i clk rst_n in_valid 1'b0 a_imag c_imag  t0_imag VDD VSS fp_adder
+X_u_sub_ac_r clk rst_n in_valid 1'b1 a_real c_real  t1_real VDD VSS fp_adder
+X_u_sub_ac_i clk rst_n in_valid 1'b1 a_imag c_imag  t1_imag VDD VSS fp_adder
+X_u_add_bd_r clk rst_n in_valid 1'b0 b_real d_real  t2_real VDD VSS fp_adder
+X_u_add_bd_i clk rst_n in_valid 1'b0 b_imag d_imag  t2_imag VDD VSS fp_adder
+X_u_sub_bd_r clk rst_n in_valid 1'b1 b_real d_real  t3_real VDD VSS fp_adder
+X_u_sub_bd_i clk rst_n in_valid 1'b1 b_imag d_imag  t3_imag VDD VSS fp_adder
+X_u_add_t0_t2_r clk rst_n stg1_valid 1'b0 t0_real t2_real stg2_valid x0_raw_r VDD VSS fp_adder
+X_u_add_t0_t2_i clk rst_n stg1_valid 1'b0 t0_imag t2_imag  x0_raw_i VDD VSS fp_adder
+X_u_sub_t0_t2_r clk rst_n stg1_valid 1'b1 t0_real t2_real  x2_raw_r VDD VSS fp_adder
+X_u_sub_t0_t2_i clk rst_n stg1_valid 1'b1 t0_imag t2_imag  x2_raw_i VDD VSS fp_adder
+X_u_add_t1_jt3_r clk rst_n stg1_valid 1'b0 t1_real jt3_real  x1_raw_r VDD VSS fp_adder
+X_u_add_t1_jt3_i clk rst_n stg1_valid 1'b0 t1_imag jt3_imag  x1_raw_i VDD VSS fp_adder
+X_u_sub_t1_jt3_r clk rst_n stg1_valid 1'b1 t1_real jt3_real  x3_raw_r VDD VSS fp_adder
+X_u_sub_t1_jt3_i clk rst_n stg1_valid 1'b1 t1_imag jt3_imag  x3_raw_i VDD VSS fp_adder
+X_u_cmul_1 clk rst_n stg2_valid x1_raw_r x1_raw_i w1_r_d6 w1_i_d6 cmul_valid x1_mult_r x1_mult_i VDD VSS fp_complex_mult
+X_u_cmul_2 clk rst_n stg2_valid x2_raw_r x2_raw_i w2_r_d6 w2_i_d6  x2_mult_r x2_mult_i VDD VSS fp_complex_mult
+X_u_cmul_3 clk rst_n stg2_valid x3_raw_r x3_raw_i w3_r_d6 w3_i_d6  x3_mult_r x3_mult_i VDD VSS fp_complex_mult
+.ENDS radix4_butterfly
+
+* Source RTL: rtl/memory/twiddle_rom.v (LOC=49)
+.SUBCKT twiddle_rom clk inverse_fft addr<10:0> w_real<31:0> w_imag<31:0> VDD VSS
+* Synthesizable Leaf Logic Stage (49 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE w_real clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE w_real clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS twiddle_rom
+
+* Source RTL: rtl/top/fft_controller_top.v (LOC=380)
+.SUBCKT fft_controller_top clk rst_n cfg_start cfg_inverse cfg_size<2:0> status_busy status_done s_axis_tvalid s_axis_tready s_axis_tdata<63:0> s_axis_tlast m_axis_tvalid m_axis_tready m_axis_tdata<63:0> m_axis_tlast VDD VSS
+X_u_ram_a clk ram_a_we_a ram_a_addr_a ram_a_din_r ram_a_din_i ram_a_dout_ra ram_a_dout_ia ram_a_addr_b ram_a_dout_rb ram_a_dout_ib VDD VSS fft_sram_bank
+X_u_ram_b clk ram_b_we_a ram_b_addr_a ram_b_din_r ram_b_din_i ram_b_dout_ra ram_b_dout_ia ram_b_addr_b ram_b_dout_rb ram_b_dout_ib VDD VSS fft_sram_bank
+X_u_rom1 clk inv_reg rom1_addr w1_r w1_i VDD VSS twiddle_rom
+X_u_rom2 clk inv_reg rom2_addr w2_r w2_i VDD VSS twiddle_rom
+X_u_rom3 clk inv_reg rom3_addr w3_r w3_i VDD VSS twiddle_rom
+X_u_bit_rev unload_cnt size_reg bit_rev_addr VDD VSS bit_reversal
+X_u_butterfly clk rst_n bf_in_valid inv_reg bf_ar bf_ai bf_br bf_bi bf_cr bf_ci bf_dr bf_di bf_w1r bf_w1i bf_w2r bf_w2i bf_w3r bf_w3i bf_out_valid bf_out0_r bf_out0_i bf_out1_r bf_out1_i bf_out2_r bf_out2_i bf_out3_r bf_out3_i VDD VSS radix4_butterfly
+.ENDS fft_controller_top

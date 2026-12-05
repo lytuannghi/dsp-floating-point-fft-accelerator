@@ -1,0 +1,195 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+# Technology: SkyWater 130nm (1 DBU = 1 nm)
+
+MACRO fft_controller_top
+  CLASS BLOCK ;
+  ORIGIN 0.000 0.000 ;
+  SIZE 530.000 BY 530.000 ;
+  SYMMETRY X Y R90 ;
+  PIN clk
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 92.300 19.000 95.300 24.000 ;
+    END
+  END clk
+  PIN rst_n
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 177.900 19.000 180.900 24.000 ;
+    END
+  END rst_n
+  PIN cfg_start
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 263.500 19.000 266.500 24.000 ;
+    END
+  END cfg_start
+  PIN cfg_inverse
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 349.100 19.000 352.100 24.000 ;
+    END
+  END cfg_inverse
+  PIN cfg_size
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 434.700 19.000 437.700 24.000 ;
+    END
+  END cfg_size
+  PIN status_busy
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 92.300 506.000 95.300 511.000 ;
+    END
+  END status_busy
+  PIN status_done
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 177.900 506.000 180.900 511.000 ;
+    END
+  END status_done
+  PIN s_axis_tvalid
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 263.500 506.000 266.500 511.000 ;
+    END
+  END s_axis_tvalid
+  PIN s_axis_tready
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 349.100 506.000 352.100 511.000 ;
+    END
+  END s_axis_tready
+  PIN s_axis_tdata
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 434.700 506.000 437.700 511.000 ;
+    END
+  END s_axis_tdata
+  PIN s_axis_tlast
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 92.300 24.000 95.300 ;
+    END
+  END s_axis_tlast
+  PIN m_axis_tvalid
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 177.900 24.000 180.900 ;
+    END
+  END m_axis_tvalid
+  PIN m_axis_tready
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 263.500 24.000 266.500 ;
+    END
+  END m_axis_tready
+  PIN m_axis_tdata
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 349.100 24.000 352.100 ;
+    END
+  END m_axis_tdata
+  PIN m_axis_tlast
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 434.700 24.000 437.700 ;
+    END
+  END m_axis_tlast
+  PIN NC_PAD_15
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 506.000 92.300 511.000 95.300 ;
+    END
+  END NC_PAD_15
+  PIN NC_PAD_16
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 506.000 177.900 511.000 180.900 ;
+    END
+  END NC_PAD_16
+  PIN NC_PAD_17
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 506.000 263.500 511.000 266.500 ;
+    END
+  END NC_PAD_17
+  PIN NC_PAD_18
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 506.000 349.100 511.000 352.100 ;
+    END
+  END NC_PAD_18
+  PIN NC_PAD_19
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 506.000 434.700 511.000 437.700 ;
+    END
+  END NC_PAD_19
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER met5 ;
+      RECT 26.000 26.000 504.000 31.000 ;
+    END
+  END VDD
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER met5 ;
+      RECT 26.000 34.000 504.000 39.000 ;
+    END
+  END VSS
+  OBS
+    LAYER met4 ;
+      RECT 26.000 26.000 504.000 504.000 ;
+    LAYER met5 ;
+      RECT 26.000 26.000 504.000 504.000 ;
+  END
+END fft_controller_top
+
+END LIBRARY

@@ -1,26 +1,30 @@
 ====================================================================================
 GEOMETRIC GDSII DESIGN RULE CHECK (DRC) VERIFICATION REPORT
 Technology      : SkyWater 130nm
-Top Cell        : fft_controller_top
-GDSII File      : ..\dsp-floating-point-fft-accelerator\layout\gds\fft_controller_top.gds
-GDSII Size      : 26,690 bytes | ENDLIB=True
-Die Bounding Box: (0.00, 0.00) um to (420.00, 420.00) um [420.00 um x 420.00 um]
+Top Cell        : fft_controller_top (Hierarchy Cells: 1)
+GDSII File      : layout\gds\fft_controller_top.gds
+GDSII Size      : 1,765,004 bytes | Polygons=27,543 | Labels=30 | ENDLIB=True
+Die Bounding Box: (0.00, 0.00) um to (530.00, 530.00) um [530.00 um x 530.00 um]
 Checker Engine  : Python Geometric GDSII Sweep-Line DRC Verifier (Reference Deck)
 ====================================================================================
 LAYER-BY-LAYER GEOMETRIC CHECKS:
-  L64  (NWELL   ): polys=    16, density=21.59%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L65  (DIFF    ): polys=    16, density= 4.79%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L66  (POLY    ): polys=    16, density= 0.13%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L67  (CONTACT ): polys=    16, density= 0.02%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L68  (METAL1  ): polys=   208, density=11.85%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L70  (METAL2  ): polys=    80, density= 4.81%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L72  (METAL3  ): polys=     6, density= 3.41%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L74  (METAL4  ): polys=     2, density= 2.06%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L75  (VIA4    ): polys=     4, density= 0.02%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L76  (METAL5  ): polys=     2, density= 2.06%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
-  L108 (PAD     ): polys=    48, density= 3.92%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L64  (NWELL   ): polys=    85, density=42.10%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L65  (DIFF    ): polys=  7620, density=23.77%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L66  (POLY    ): polys= 11400, density= 3.98%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L67  (CONTACT ): polys=  7620, density= 0.19%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L68  (METAL1  ): polys=   295, density= 7.45%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L69  (VIA1    ): polys=   144, density= 0.00%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L70  (METAL2  ): polys=    82, density= 0.26%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L71  (VIA2    ): polys=   144, density= 0.00%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L72  (METAL3  ): polys=    82, density= 0.26%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L74  (METAL4  ): polys=    16, density= 4.62%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L75  (VIA4    ): polys=     9, density= 0.03%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L76  (METAL5  ): polys=     5, density= 3.65%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L108 (PAD     ): polys=    20, density= 0.71%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
+  L125 (ESD     ): polys=    20, density= 1.03%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
   L235 (DIEAREA ): polys=     1, density=100.00%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
 ------------------------------------------------------------------------------------
-TOTAL GEOMETRIC DRC VIOLATIONS: 0
-DRC STATUS: CLEAN (0 VIOLATIONS)
+TOTAL GEOMETRIC DRC VIOLATIONS : 0
+SIGN-OFF GEOMETRIC VERDICT     : CLEAN - 0 VIOLATIONS
+Note: Foundry Magic/KLayout tape-out DRC uses PDK tech decks for full boolean rules.
 ====================================================================================

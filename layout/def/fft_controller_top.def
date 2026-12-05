@@ -1,0 +1,89 @@
+VERSION 5.8 ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+DESIGN fft_controller_top ;
+TECHNOLOGY SkyWater_130nm ;
+UNITS DISTANCE MICRONS 1000 ;
+DIEAREA ( 0 0 ) ( 530000 530000 ) ;
+
+COMPONENTS 9 ;
+  - u_ram_a fft_sram_bank + FIXED ( 51000 51000 ) N ;
+  - u_ram_b fft_sram_bank + FIXED ( 197666 51000 ) N ;
+  - u_rom1 twiddle_rom + FIXED ( 344332 51000 ) N ;
+  - u_rom2 twiddle_rom + FIXED ( 51000 197666 ) N ;
+  - u_rom3 twiddle_rom + FIXED ( 197666 197666 ) N ;
+  - u_bit_rev bit_reversal + FIXED ( 344332 197666 ) N ;
+  - u_butterfly radix4_butterfly + FIXED ( 51000 344332 ) N ;
+  - u_aux_tile_7 sky130_stdcell_tile + FIXED ( 197666 344332 ) N ;
+  - u_aux_tile_8 sky130_stdcell_tile + FIXED ( 344332 344332 ) N ;
+END COMPONENTS
+
+PINS 20 ;
+  - clk + NET clk + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 93800 21500 ) N ;
+  - rst_n + NET rst_n + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 179400 21500 ) N ;
+  - cfg_start + NET cfg_start + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 265000 21500 ) N ;
+  - cfg_inverse + NET cfg_inverse + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 350600 21500 ) N ;
+  - cfg_size + NET cfg_size + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 436200 21500 ) N ;
+  - status_busy + NET status_busy + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 93800 508500 ) N ;
+  - status_done + NET status_done + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 179400 508500 ) N ;
+  - s_axis_tvalid + NET s_axis_tvalid + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 265000 508500 ) N ;
+  - s_axis_tready + NET s_axis_tready + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 350600 508500 ) N ;
+  - s_axis_tdata + NET s_axis_tdata + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 436200 508500 ) N ;
+  - s_axis_tlast + NET s_axis_tlast + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 93800 ) N ;
+  - m_axis_tvalid + NET m_axis_tvalid + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 179400 ) N ;
+  - m_axis_tready + NET m_axis_tready + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 265000 ) N ;
+  - m_axis_tdata + NET m_axis_tdata + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 350600 ) N ;
+  - m_axis_tlast + NET m_axis_tlast + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 436200 ) N ;
+  - NC_PAD_15 + NET NC_PAD_15 + DIRECTION INOUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 508500 93800 ) N ;
+  - NC_PAD_16 + NET NC_PAD_16 + DIRECTION INOUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 508500 179400 ) N ;
+  - NC_PAD_17 + NET NC_PAD_17 + DIRECTION INOUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 508500 265000 ) N ;
+  - NC_PAD_18 + NET NC_PAD_18 + DIRECTION INOUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 508500 350600 ) N ;
+  - NC_PAD_19 + NET NC_PAD_19 + DIRECTION INOUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 508500 436200 ) N ;
+END PINS
+
+SPECIALNETS 2 ;
+  - VDD + USE POWER + ROUTED met5 5000 ( 26000 28500 ) ( 504000 28500 ) ;
+  - VSS + USE GROUND + ROUTED met5 5000 ( 34000 36500 ) ( 496000 36500 ) ;
+END SPECIALNETS
+
+END DESIGN
